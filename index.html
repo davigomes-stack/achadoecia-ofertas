@@ -30,7 +30,7 @@
 
 <style>
   .topo{background:linear-gradient(160deg,#6A1EE0,var(--roxo) 45%,var(--roxo2));color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px rgba(42,5,104,.25)}
-  .barra{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+  .barra{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
   .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fredoka;font-weight:700;font-size:1.25rem;flex:none}
   .marca img{width:40px;height:40px;border-radius:11px}
   .marca small{display:block;font-family:Nunito;font-weight:700;font-size:.72rem;color:var(--lilas);line-height:1}
@@ -50,7 +50,7 @@
 </header>
 
 <style>
-  .faixa{padding:22px 0 6px}
+  .faixa{padding-block:22px 6px}
   .faixa h1{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.1}
   .faixa h1 em{font-style:normal;color:var(--roxo)}
   .faixa p{margin:6px 0 0;color:var(--muted)}
@@ -73,7 +73,7 @@
 </section>
 
 <style>
-  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:14px;padding:12px 0 30px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:14px;padding-block:12px 30px}
   .card{background:#fff;border-radius:18px;border:1px solid var(--linha);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
   .card:hover{transform:translateY(-3px);box-shadow:0 12px 26px -14px rgba(84,16,196,.45)}
   .img{position:relative;aspect-ratio:1;background:#fff;display:grid;place-items:center;border-bottom:1px solid var(--linha)}
@@ -94,7 +94,24 @@
   .vazio{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--muted)}
   .aviso-ex{background:#FFF7E0;border:1px solid #F5DB8B;border-radius:12px;padding:8px 12px;font-size:.85rem;color:#6B5400;margin-top:10px}
 </style>
+<style>
+  .amz{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:16px;margin:10px 0 6px}
+  .amz-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .amz h2{font-size:1.25rem;display:flex;align-items:center;gap:8px}
+  .amz h2 i{width:12px;height:12px;border-radius:50%;background:#FF9900}
+  .amz small{color:var(--muted);font-size:.8rem}
+  .amz-trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+  .amz-card{flex:0 0 min(70%,200px);scroll-snap-align:start;border:1px solid var(--linha);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+  .amz-card .img{border-bottom:1px solid var(--linha)}
+  .amz-card h3{font-family:Nunito;font-weight:700;font-size:.88rem;line-height:1.3;padding:8px 10px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.1em}
+  .amz-card a.ver{margin:8px 10px 10px;background:#FF9900;color:#111}
+  .amz-card a.ver:hover{background:#F08800}
+</style>
 <main class="wrap">
+  <section class="amz" id="amz" hidden aria-label="Ofertas do dia Amazon">
+    <div class="amz-topo"><h2><i></i>Ofertas do dia Amazon</h2><small>Escolhidas a dedo · valem por hoje</small></div>
+    <div class="amz-trilho" id="amz-trilho"></div>
+  </section>
   <div id="aviso-ex" class="aviso-ex" hidden>Ofertas de exemplo: na versão no ar entram as ofertas reais publicadas no grupo.</div>
   <div class="grade" id="grade" aria-live="polite"></div>
 </main>
@@ -187,7 +204,21 @@
   document.getElementById('ordem').addEventListener('change', e => { ordem = e.target.value; desenha() })
   addEventListener('claude:export', e => e.detail.setRows('#grade', ofertas.map(o => ({ Oferta: o.titulo, Loja: (LOJAS[o.loja] || {}).nome, Preço: brl(o.preco), Antes: brl(o.precoAntes), Link: o.link }))))
 
+  async function carregaAmz() {
+    try {
+      const r = await fetch('destaques.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
+      if (!r.ok) return
+      const lista = ((await r.json()).destaques || []).filter(d => d && d.link && Date.now() - d.data < 86400000)
+      document.getElementById('amz').hidden = !lista.length
+      document.getElementById('amz-trilho').innerHTML = lista.map(d => {
+        const link = seguro(d.link), img = seguro(d.imagem)
+        return `<article class="amz-card"><a class="img" href="${link}" target="_blank" rel="noopener sponsored">${img ? `<img src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="sem">📦</span>'}</a><h3>${esc(d.titulo)}</h3><a class="ver" href="${link}" target="_blank" rel="noopener sponsored">Ver preço na Amazon</a></article>`
+      }).join('')
+    } catch {}
+  }
+
   async function carrega() {
+    carregaAmz()
     for (const url of DADOS) {
       try {
         const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
