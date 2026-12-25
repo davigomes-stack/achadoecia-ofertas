@@ -4,292 +4,270 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Achados e Cia | Ofertas do dia</title>
-<meta name="claude:search" content="Deals showcase for Achados e Cia in the style of a promo marketplace: scrolling top bar, header with search, a hero banner carousel, a categories sidebar and a grid of offer cards from Shopee, Mercado Livre and Amazon with discount badges, current and old prices and a Ver oferta button that opens the store. Violet and teal colors with a floating Grupo VIP WhatsApp card.">
-<meta name="description" content="As melhores ofertas do dia da Shopee, Mercado Livre e Amazon, garimpadas pelo Achados e Cia.">
-<meta name="theme-color" content="#4C1D95">
+<meta name="claude:search" content="Deals showcase for Achados e Cia with a clean e-commerce look: white header with a large search bar, a category menu, a hero that features the biggest discount of the moment, a filter sidebar and a grid of offer cards from Shopee, Mercado Livre and Amazon with prices, old prices and discount badges. Neutral slate and white palette, similar to a coupon or price-comparison site.">
+<meta name="description" content="As melhores ofertas do dia da Shopee, Mercado Livre e Amazon, selecionadas pelo Achados e Cia.">
+<meta name="theme-color" content="#4F3DBF">
 <meta property="og:title" content="Achados e Cia | Ofertas do dia">
-<meta property="og:description" content="Descontos garimpados todo dia na Shopee, Mercado Livre e Amazon.">
+<meta property="og:description" content="Ofertas selecionadas todos os dias na Shopee, Mercado Livre e Amazon.">
 <meta property="og:image" content="https://achadoecia.com.br/og.jpg">
 <link rel="icon" href="logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{color-scheme:light;--v1:#4C1D95;--v2:#6D28D9;--v3:#8B5CF6;--lil:#EDE4FF;--teal:#0D9488;--teal2:#0F766E;--vermelho:#E11D48;--ink:#1F1534;--muted:#6E6585;--fundo:#F3F1F8;--linha:#E6E1F0;--card:#fff}
+  :root{color-scheme:light;--ink:#0F172A;--ink2:#1E293B;--txt:#334155;--muted:#64748B;--linha:#E2E8F0;--fundo:#F8FAFC;--branco:#fff;--azul:#5A3FD6;--azul2:#4730B8;--roxo-g:linear-gradient(110deg,#6E4FD8 0%,#5640C7 45%,#3E3A9E 100%);--vermelho:#DC2626;--verm-f:#FEE2E2;--verde:#16A34A;--verde2:#15803D}
   *{box-sizing:border-box;min-width:0}
-  html{scroll-padding-top:90px}
-  body{margin:0;font:15px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--fundo);overflow-x:clip}
-  h1,h2,h3{margin:0}
-  a{color:inherit}
-  button,input,select{font:inherit}
-  .wrap{max-width:1360px;margin:0 auto;padding-inline:16px}
-  :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  html{scroll-padding-top:130px}
+  body{margin:0;font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--txt);background:var(--fundo);overflow-x:clip;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{margin:0;color:var(--ink);letter-spacing:-.015em}
+  a{color:inherit;text-decoration:none}
+  button,input,select{font:inherit;color:inherit}
+  .wrap{max-width:1280px;margin:0 auto;padding-inline:20px}
+  :focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+  svg{flex:none}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-  .faixa-topo{background:linear-gradient(90deg,var(--v1),var(--v2),var(--v1));color:#fff;overflow:hidden;white-space:nowrap;font-weight:800;font-size:.88rem}
-  .faixa-topo div{display:inline-block;padding:9px 0;animation:rola 40s linear infinite}
-  .faixa-topo span{margin-right:60px}
-  @keyframes rola{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  .cab{background:#fff;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:20}
-  .cab .wrap{display:flex;align-items:center;gap:22px;height:72px}
-  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-  .logo img{width:46px;height:46px;border-radius:12px}
-  .logo b{font-family:Fredoka;font-size:1.3rem;color:var(--v1);line-height:1}
-  .logo small{display:block;font-size:.7rem;color:var(--muted);font-weight:800}
-  .menu{display:flex;gap:4px}
-  .menu a{padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:800;color:var(--ink)}
-  .menu a:hover,.menu a.on{background:var(--lil);color:var(--v1)}
-  .busca{flex:1;position:relative;max-width:520px;margin-left:auto}
-  .busca input{width:100%;height:46px;border:1.5px solid var(--linha);border-radius:12px;padding:0 44px 0 16px;font-size:16px;background:#FAF9FD}
-  .busca input:focus{border-color:var(--v3);background:#fff;outline:none}
-  .busca svg{position:absolute;right:14px;top:13px;width:20px;height:20px;color:var(--muted)}
-  .zap{flex:none;width:46px;height:46px;border-radius:12px;background:var(--teal);display:grid;place-items:center;color:#fff}
-  .zap svg{width:22px;height:22px}
-  @media(max-width:900px){.menu{display:none}.cab .wrap{gap:12px;height:64px}.logo small{display:none}}
-  @media(max-width:520px){.logo b{display:none}}
+  .util{background:var(--roxo-g);color:#E0DBFF;font-size:.8rem}
+  .util .wrap{display:flex;justify-content:space-between;gap:16px;height:34px;align-items:center}
+  .util a{color:#fff;font-weight:600}
+  .util span+span::before{content:"·";margin:0 10px;color:#A99CF0}
+  @media(max-width:640px){.util .esq{display:none}.util .wrap{justify-content:center}}
+  .cab{background:var(--branco);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:20}
+  .cab .linha1{display:flex;align-items:center;gap:24px;height:72px}
+  .marca{display:flex;align-items:center;gap:10px;flex:none}
+  .marca img{width:38px;height:38px;border-radius:9px}
+  .marca b{font-size:1.15rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .busca{flex:1;display:flex;max-width:640px;height:46px;border:1.5px solid var(--linha);border-radius:10px;overflow:hidden;background:var(--branco)}
+  .busca:focus-within{border-color:var(--azul);box-shadow:0 0 0 3px rgba(90,63,214,.15)}
+  .busca input{flex:1;border:0;padding:0 14px;font-size:16px;outline:none;background:none}
+  .busca button{width:52px;border:0;background:var(--azul);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .busca svg{width:18px;height:18px}
+  .vip{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:10px;background:var(--verde);color:#fff;font-weight:700;font-size:.9rem;flex:none}
+  .vip:hover{background:var(--verde2)}
+  .vip svg{width:18px;height:18px}
+  .cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;height:46px;align-items:center;border-top:1px solid var(--linha)}
+  .cats::-webkit-scrollbar{display:none}
+  .cats button{flex:none;height:32px;padding:0 12px;border:0;border-radius:8px;background:none;font-size:.88rem;font-weight:600;color:var(--txt);cursor:pointer;white-space:nowrap}
+  .cats button:hover{background:var(--fundo);color:var(--ink)}
+  .cats button[aria-pressed=true]{background:var(--azul);color:#fff}
+  @media(max-width:760px){.cab .linha1{gap:12px;height:64px}.marca b{display:none}.vip span{display:none}.vip{padding:0 13px}}
 </style>
-<div class="faixa-topo" aria-hidden="true"><div><span>🔥 Melhores promoções da Amazon, Shopee e Mercado Livre</span><span>💜 Ofertas garimpadas todos os dias</span><span>⚡ Entre no Grupo VIP e receba primeiro</span><span>🔥 Melhores promoções da Amazon, Shopee e Mercado Livre</span><span>💜 Ofertas garimpadas todos os dias</span><span>⚡ Entre no Grupo VIP e receba primeiro</span></div></div>
+<div class="util"><div class="wrap"><div class="esq"><span>Ofertas atualizadas ao longo do dia</span><span>Shopee, Mercado Livre e Amazon</span></div><a class="js-grupo" href="#" target="_blank" rel="noopener">Receber no WhatsApp →</a></div></div>
 <header class="cab">
-  <div class="wrap">
-    <a class="logo" href="https://achadoecia.com.br"><img src="logo.webp" alt="" width="46" height="46"><span><b>Achados e Cia</b><small>Ofertas do dia</small></span></a>
-    <nav class="menu"><a href="#" class="on">Início</a><a href="#categorias">Categorias</a><a href="#amz">Amazon</a><a class="js-grupo" href="#" target="_blank" rel="noopener">Grupo VIP</a></nav>
-    <label class="busca"><input id="q" type="search" placeholder="Buscar achadinhos, marcas…" aria-label="Buscar oferta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
-    <a class="zap js-grupo" href="#" target="_blank" rel="noopener" aria-label="Grupo VIP no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg></a>
+  <div class="wrap linha1">
+    <a class="marca" href="https://achadoecia.com.br"><img src="logo.webp" alt="" width="38" height="38"><b>Achados e Cia</b></a>
+    <form class="busca" role="search" id="form-busca"><input id="q" type="search" placeholder="Busque por produto, marca ou loja" aria-label="Buscar oferta"><button aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
+    <a class="vip js-grupo" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg><span>Grupo VIP</span></a>
   </div>
+  <nav class="wrap cats" id="cats" aria-label="Categorias"></nav>
 </header>
 
 <style>
-  .hero{position:relative;margin:18px auto 0;border-radius:22px;overflow:hidden;height:clamp(200px,26vw,300px);background:#1E1238}
-  .slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .slides::-webkit-scrollbar{display:none}
-  .slide{flex:0 0 100%;scroll-snap-align:start;position:relative;display:flex;align-items:center;padding:0 clamp(24px,6vw,80px);color:#fff;text-decoration:none;overflow:hidden}
-  .s1{background:radial-gradient(90% 140% at 85% 50%,#5B21B6 0%,#2E1065 45%,#1E1238 100%)}
-  .s2{background:radial-gradient(90% 140% at 85% 50%,#0F766E 0%,#134E4A 50%,#0B2E2B 100%)}
-  .s3{background:radial-gradient(90% 140% at 85% 50%,#7C3AED 0%,#4C1D95 50%,#2E1065 100%)}
-  .slide h2{font-family:Fredoka;font-size:clamp(2.2rem,6vw,4.4rem);line-height:.95;letter-spacing:-.01em;text-shadow:0 4px 18px rgba(0,0,0,.35);position:relative;z-index:2}
-  .slide p{margin:10px 0 16px;font-size:clamp(1rem,2vw,1.3rem);opacity:.92;position:relative;z-index:2}
-  .slide .chama{display:inline-flex;height:44px;align-items:center;padding:0 20px;border-radius:999px;background:#fff;color:var(--v1);font-weight:900;position:relative;z-index:2}
-  .deco{position:absolute;right:clamp(10px,5vw,70px);top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(3,auto);gap:14px;font-size:clamp(2.2rem,6vw,4.6rem);filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));z-index:1}
-  .deco .tag{font-family:Fredoka;font-size:clamp(.8rem,1.6vw,1.15rem);background:#FFD84D;color:#3B2400;padding:10px 14px;border-radius:12px;align-self:center;transform:rotate(-8deg);text-align:center;line-height:1.05}
-  .deco .tag.b{background:#5EEAD4;color:#063B36;transform:rotate(6deg)}
-  @media(max-width:700px){.deco{opacity:.3;right:-20px}.seta{display:none}}
-  .seta{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:1.4rem;cursor:pointer;z-index:3;backdrop-filter:blur(4px)}
-  .seta:hover{background:rgba(255,255,255,.32)}
-  .seta.e{left:12px}.seta.d{right:12px}
-  .bolinhas{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3}
-  .bolinhas button{width:26px;height:4px;border-radius:4px;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
-  .bolinhas button.on{background:#fff}
+  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:stretch;padding-block:28px 8px}
+  .hero-txt{background:var(--roxo-g);border:0;color:#E9E5FF;border-radius:16px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center}
+  .hero-txt small{font-size:.78rem;font-weight:700;color:#CFC6FF}
+  .hero-txt h1,.hero-txt .nums b{color:#fff}
+  .hero-txt h1{font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.08;margin:8px 0 10px;font-weight:800}
+  .hero-txt p{margin:0 0 20px;color:#DDD7FF;max-width:34em}
+  .nums{display:flex;gap:clamp(16px,4vw,28px);flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.22);padding-top:16px}
+  .nums b{display:block;font-size:1.5rem;color:var(--ink);font-weight:800;line-height:1.1}
+  .nums span{font-size:.8rem;color:#CFC6FF}
+  .destaque{background:var(--branco);border:1px solid var(--linha);border-radius:16px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);overflow:hidden}
+  .destaque .ft{display:grid;place-items:center;background:#fff;padding:18px;position:relative;border-right:1px solid var(--linha)}
+  .destaque .ft img{width:100%;max-height:250px;object-fit:contain}
+  .destaque .ft .ph{width:72px;height:72px;color:#CBD5E1}
+  .destaque .tx{padding:22px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+  .destaque .rot{font-size:.75rem;font-weight:700;color:var(--vermelho)}
+  .destaque h2{font-size:1.1rem;line-height:1.35;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .destaque .pr{font-size:1.9rem;font-weight:800;color:var(--ink);line-height:1.1;margin-top:6px}
+  .destaque .an{font-size:.85rem;color:var(--muted)}
+  .destaque .btn{margin-top:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border-radius:10px;background:var(--azul);color:#fff;font-weight:700;font-size:.9rem;border:0;cursor:pointer}
+  .btn:hover{background:var(--azul2)}
+  .destaque.vazio-d{display:flex;align-items:center;justify-content:center;color:var(--muted);padding:30px;text-align:center}
+  @media(max-width:900px){.hero{grid-template-columns:1fr}}
+  @media(max-width:520px){.destaque{grid-template-columns:1fr}.destaque .ft{border-right:0;border-bottom:1px solid var(--linha)}}
 </style>
-<section class="wrap" aria-label="Destaques">
-  <div class="hero">
-    <div class="slides" id="slides">
-      <div class="slide s1"><div><h2>DESCONTOS</h2><p>achadinhos top somente aqui!</p><a class="chama" href="#ofertas">Ver ofertas de hoje</a></div><div class="deco" aria-hidden="true"><span>🎧</span><span class="tag">ACHADO<br>DO DIA</span><span>👜</span><span class="tag b">DESCONTO<br>DE VERDADE</span><span>📦</span><span>🍳</span></div></div>
-      <div class="slide s2"><div><h2>GRUPO VIP</h2><p>As ofertas chegam primeiro no WhatsApp. Grátis!</p><a class="chama js-grupo" href="#" target="_blank" rel="noopener">Entrar no grupo</a></div><div class="deco" aria-hidden="true"><span>📱</span><span class="tag b">SÓ ADMINS<br>POSTAM</span><span>⚡</span></div></div>
-      <div class="slide s3"><div><h2>CASA &amp; COZINHA</h2><p>Os achadinhos que mais saem no grupo.</p><a class="chama" href="#ofertas" data-ir-cat="Cozinha">Ver achadinhos</a></div><div class="deco" aria-hidden="true"><span>🛋️</span><span>🧺</span><span class="tag">CASA<br>LINDA</span></div></div>
-    </div>
-    <button class="seta e" id="ant" aria-label="Destaque anterior">‹</button><button class="seta d" id="prox" aria-label="Próximo destaque">›</button>
-    <div class="bolinhas" id="bolinhas"></div>
+<section class="wrap hero" aria-label="Destaque">
+  <div class="hero-txt">
+    <small>Ofertas do dia</small>
+    <h1>Produtos com desconto de verdade, selecionados todos os dias</h1>
+    <p>Reunimos as melhores promoções da Shopee, do Mercado Livre e da Amazon em um só lugar. Você compra direto no site da loja.</p>
+    <div class="nums"><div><b id="n-ofertas">–</b><span>ofertas no ar</span></div><div><b id="n-maior">–</b><span>maior desconto</span></div><div><b id="n-lojas">3</b><span>lojas parceiras</span></div></div>
   </div>
+  <article class="destaque vazio-d" id="destaque">Carregando a melhor oferta…</article>
 </section>
 
 <style>
-  .corpo{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start;padding-block:22px 40px}
-  .lado{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:14px;position:sticky;top:90px}
-  .lado h2{font-size:1.05rem;font-weight:900;margin:2px 6px 10px}
-  .lado h2+ul{margin-bottom:14px}
-  .lado ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-  .lado button{width:100%;display:flex;align-items:center;gap:10px;min-height:42px;padding:0 10px;border:1.5px solid transparent;border-radius:12px;background:none;cursor:pointer;text-align:left;font-weight:700;color:var(--ink)}
-  .lado button:hover{background:var(--fundo)}
-  .lado button[aria-pressed=true]{border-color:var(--v3);background:var(--lil);color:var(--v1);font-weight:900}
-  .lado .ic{width:26px;text-align:center;font-size:1.1rem}
-  .lado .ponto{width:12px;height:12px;border-radius:50%;margin:0 7px}
-  .lado .n{margin-left:auto;font-size:.75rem;color:var(--muted);font-weight:800}
-  @media(max-width:900px){
-    .corpo{grid-template-columns:1fr}
-    .lado{position:static;padding:10px}
-    .lado ul{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none}
-    .lado li{flex:none}
-    .lado button{border:1.5px solid var(--linha);border-radius:999px;white-space:nowrap}
-    .lado h2{margin:4px 4px 8px;font-size:.95rem}
-  }
+  .corpo{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start;padding-block:20px 48px}
+  .filtros{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:16px;position:sticky;top:136px}
+  .filtros h3{font-size:.8rem;font-weight:700;color:var(--muted);margin:0 0 8px}
+  .filtros>div+div,.filtros>div+button{margin-top:18px}
+  .opc{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer;font-size:.9rem;font-weight:500;color:var(--ink2)}
+  .opc input{width:18px;height:18px;accent-color:var(--azul);margin:0}
+  .opc .n{margin-left:auto;font-size:.78rem;color:var(--muted)}
+  .filtros select{width:100%;height:40px;border:1.5px solid var(--linha);border-radius:9px;background:#fff;padding:0 10px;font-size:16px}
+  .limpar{margin-top:14px;width:100%;height:38px;border:1.5px solid var(--linha);border-radius:9px;background:#fff;font-weight:600;font-size:.85rem;cursor:pointer}
+  .limpar:hover{border-color:var(--ink)}
+  @media(max-width:900px){.corpo{grid-template-columns:1fr}.filtros{position:static;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}.filtros>div{flex:1 1 180px}.filtros>div+div,.filtros>div+button{margin-top:0}.limpar{width:auto;padding:0 14px}}
 </style>
 <div class="wrap corpo">
-  <aside class="lado" id="categorias" aria-label="Filtros">
-    <h2>Lojas</h2><ul id="lojas"></ul>
-    <h2>Categorias</h2><ul id="cats"></ul>
+  <aside class="filtros" aria-label="Filtros">
+    <div><h3>Lojas</h3><div id="f-lojas"></div></div>
+    <div><h3>Desconto</h3><div id="f-desc"></div></div>
+    <div><h3>Ordenar por</h3><select id="ordem"><option value="desconto">Maior desconto</option><option value="novas">Mais recentes</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></div>
+    <button class="limpar" id="limpar">Limpar filtros</button>
   </aside>
 
   <main>
     <style>
-      .amz{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px;margin-bottom:22px}
-      .tit{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-      .tit h2{font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:900;letter-spacing:-.01em}
-      .tit h2 em{font-style:normal;color:var(--v2)}
-      .tit small{color:var(--muted);font-weight:700}
-      .tit select{height:40px;border-radius:10px;border:1.5px solid var(--linha);background:#fff;padding:0 10px;font-size:16px}
-      .trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-      .trilho .card{flex:0 0 min(62%,210px);scroll-snap-align:start}
-      .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
-      .card{background:var(--card);border:1px solid var(--linha);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
-      .card:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(76,29,149,.45)}
-      .foto{position:relative;aspect-ratio:1;display:grid;place-items:center;background:#fff;text-decoration:none}
-      .foto img{width:84%;height:84%;object-fit:contain}
-      .foto .sem{font-size:3rem}
-      .pct{position:absolute;top:10px;right:10px;background:var(--vermelho);color:#fff;font-weight:900;font-size:.8rem;padding:3px 8px;border-radius:999px}
-      .novo{position:absolute;top:10px;left:10px;background:var(--teal);color:#fff;font-weight:900;font-size:.68rem;padding:3px 8px;border-radius:999px}
-      .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
-      .loja{align-self:flex-start;font-size:.7rem;font-weight:900;padding:2px 8px;border-radius:6px;letter-spacing:.01em}
-      .loja.amazon{background:#232F3E;color:#FF9900}.loja.mercadolivre{background:#FFE600;color:#2D3277}.loja.shopee{background:#EE4D2D;color:#fff}
-      .info h3{font-weight:700;font-size:.9rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;margin-top:4px}
-      .preco{font-weight:900;font-size:1.3rem;color:var(--v1);line-height:1.15;margin-top:2px}
-      .preco sup{font-size:.55em;position:relative;top:.1em;margin-left:1px}
-      .preco small{font-size:.62em;margin-right:2px}
-      .antes{font-size:.78rem;color:var(--muted)}
-      .antes s{margin-left:3px}
-      .economia{font-size:.75rem;font-weight:900;color:var(--teal2)}
-      .quando{font-size:.72rem;color:var(--muted)}
-      .ver{margin-top:auto;display:flex;align-items:center;justify-content:center;height:42px;border-radius:10px;background:var(--v2);color:#fff;text-decoration:none;font-weight:900;margin-top:10px}
-      .ver:hover{background:var(--v1)}
-      .ver.amz-b{background:#232F3E;color:#FF9900}
-      .vazio{grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--muted);background:#fff;border:1px dashed var(--linha);border-radius:16px}
-      .aviso-ex{background:#FFF7E0;border:1px solid #F5DB8B;border-radius:12px;padding:8px 12px;font-size:.85rem;color:#6B5400;margin-bottom:14px}
+      .sec{margin-bottom:28px}
+      .sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+      .sec-t h2{font-size:1.3rem;font-weight:800}
+      .sec-t span{font-size:.85rem;color:var(--muted)}
+      .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:14px}
+      .trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+      .trilho .card{flex:0 0 min(64%,205px);scroll-snap-align:start}
+      .card{background:var(--branco);border:1px solid var(--linha);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s}
+      .card:hover{border-color:#CBD5E1;box-shadow:0 10px 24px -14px rgba(15,23,42,.35)}
+      .foto{position:relative;aspect-ratio:1;background:#fff;display:grid;place-items:center;border-bottom:1px solid #F1F5F9}
+      .foto img{width:82%;height:82%;object-fit:contain}
+      .foto .ph{width:46px;height:46px;color:#CBD5E1}
+      .pct{position:absolute;top:10px;left:10px;background:var(--verm-f);color:var(--vermelho);font-weight:800;font-size:.75rem;padding:3px 7px;border-radius:6px}
+      .novo{position:absolute;top:10px;right:10px;background:var(--azul);color:#fff;font-weight:700;font-size:.66rem;padding:3px 7px;border-radius:6px}
+      .info{padding:12px;display:flex;flex-direction:column;gap:2px;flex:1}
+      .loja{display:flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;color:var(--muted)}
+      .loja i{width:8px;height:8px;border-radius:50%}
+      .info h3{font-size:.88rem;font-weight:500;line-height:1.4;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em;margin:4px 0 6px}
+      .antes{font-size:.78rem;color:var(--muted);text-decoration:line-through}
+      .preco{font-size:1.25rem;font-weight:800;color:var(--ink);line-height:1.15}
+      .eco{font-size:.75rem;font-weight:600;color:var(--verde2)}
+      .quando{font-size:.72rem;color:#94A3B8;margin-top:2px}
+      .ver{margin-top:12px;display:flex;align-items:center;justify-content:center;height:40px;border-radius:9px;background:var(--azul);color:#fff;font-weight:700;font-size:.86rem}
+      .ver:hover{background:var(--azul2)}
+      .vazio{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--muted);background:#fff;border:1px dashed var(--linha);border-radius:12px}
+      .aviso-ex{background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:9px 12px;font-size:.84rem;color:#92400E;margin-bottom:16px}
     </style>
-    <div id="aviso-ex" class="aviso-ex" hidden>Ofertas de exemplo: no site no ar entram as ofertas reais publicadas no grupo.</div>
+    <div id="aviso-ex" class="aviso-ex" hidden>Ofertas de exemplo. No site no ar aparecem as ofertas reais publicadas no grupo.</div>
 
-    <section class="amz" id="amz" hidden aria-label="Ofertas do dia Amazon">
-      <div class="tit"><h2>Ofertas do dia <em>Amazon</em></h2><small>Escolhidas a dedo · valem por hoje</small></div>
+    <section class="sec" id="amz" hidden aria-label="Selecionados na Amazon">
+      <div class="sec-t"><h2>Selecionados na Amazon</h2><span>Escolhidos hoje · confira o preço na loja</span></div>
       <div class="trilho" id="amz-trilho"></div>
     </section>
 
-    <section id="ofertas" aria-label="Ofertas em destaque">
-      <div class="tit"><h2>Ofertas em <em>Destaque</em> <small id="contagem"></small></h2>
-        <label><span class="sr" style="position:absolute;left:-9999px">Ordenar</span><select id="ordem"><option value="desconto">Maior desconto</option><option value="novas">Mais novas</option><option value="menor">Menor preço</option></select></label></div>
+    <section class="sec" id="ofertas" aria-label="Todas as ofertas">
+      <div class="sec-t"><h2>Todas as ofertas</h2><span id="contagem"></span></div>
       <div class="grade" id="grade" aria-live="polite"></div>
     </section>
   </main>
 </div>
 
 <style>
-  .cta{background:linear-gradient(135deg,var(--v1),var(--v2));color:#fff;border-radius:22px;padding:28px 20px;text-align:center;margin-bottom:30px}
-  .cta h2{font-family:Fredoka;font-size:1.6rem}
-  .cta p{margin:6px auto 16px;max-width:32em;opacity:.92}
-  .cta a{display:inline-flex;align-items:center;height:50px;padding:0 26px;border-radius:999px;background:var(--teal);color:#fff;text-decoration:none;font-weight:900}
-  footer{background:#fff;border-top:1px solid var(--linha);padding:24px 16px 110px;text-align:center;font-size:.84rem;color:var(--muted)}
-  footer p{margin:4px 0}
-  footer nav{display:flex;gap:16px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
-  footer nav a{color:var(--v1);font-weight:900}
-  .vip{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 12px 12px 14px;border-radius:18px;background:#160B2E;color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);border:1px solid #3B2A63}
-  .vip .av{width:46px;height:46px;border-radius:50%;flex:none;overflow:hidden;border:2px solid #5EEAD4}
-  .vip .av img{width:100%;height:100%}
-  .vip small{display:inline-block;background:var(--teal);font-weight:900;font-size:.65rem;padding:1px 7px;border-radius:999px}
-  .vip b{display:block;font-size:1rem;line-height:1.2}
-  .vip span{font-size:.78rem;opacity:.75}
-  .vip a{flex:none;height:42px;display:flex;align-items:center;padding:0 16px;border-radius:12px;background:var(--v3);color:#fff;text-decoration:none;font-weight:900}
-  .vip .x{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;border:0;background:#fff;color:#160B2E;font-weight:900;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-  @media(max-width:520px){.vip span{display:none}.vip b{font-size:.92rem}}
+  .faixa-vip{background:var(--roxo-g);color:#fff}
+  .faixa-vip .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:28px;flex-wrap:wrap}
+  .faixa-vip h2{color:#fff;font-size:1.3rem}
+  .faixa-vip p{margin:4px 0 0;color:#DDD7FF}
+  .faixa-vip a{height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:10px;background:var(--verde);font-weight:700}
+  footer{background:var(--branco);border-top:1px solid var(--linha);font-size:.84rem;color:var(--muted)}
+  footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;padding-block:32px}
+  footer h4{margin:0 0 10px;color:var(--ink);font-size:.9rem}
+  footer p{margin:0 0 6px}
+  footer a{display:block;color:var(--txt);margin-bottom:6px}
+  footer a:hover{color:var(--ink)}
+  .copy{border-top:1px solid var(--linha);text-align:center;padding:14px;font-size:.78rem}
+  @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
 </style>
-<section class="wrap"><div class="cta">
-  <h2>Quer receber as ofertas antes de todo mundo?</h2>
-  <p>Elas saem primeiro no grupo do WhatsApp, e o estoque com desconto acaba rápido.</p>
-  <a class="js-grupo" href="#" target="_blank" rel="noopener">Entrar no Grupo VIP grátis</a>
-</div></section>
+<section class="faixa-vip"><div class="wrap"><div><h2>Receba as ofertas antes de todo mundo</h2><p>As promoções saem primeiro no nosso grupo do WhatsApp. É grátis e só os administradores postam.</p></div><a class="js-grupo" href="#" target="_blank" rel="noopener">Entrar no Grupo VIP</a></div></section>
 <footer>
-  <nav><a href="https://achadoecia.com.br">Início</a><a class="js-grupo" href="#" target="_blank" rel="noopener">Grupo no WhatsApp</a></nav>
-  <p>Preços e estoques podem mudar a qualquer momento. Confira sempre o valor final na loja antes de comprar.</p>
-  <p>Podemos receber comissão por compras feitas pelos links, sem custo extra para você.</p>
-  <p>Como um Associado Amazon, ganho com compras qualificadas.</p>
-  <p style="color:var(--ink);font-weight:900;margin-top:10px">Achados e Cia © <span id="ano">2026</span></p>
+  <div class="wrap">
+    <div><h4>Achados e Cia</h4><p>Selecionamos promoções da Shopee, do Mercado Livre e da Amazon. A compra é feita diretamente no site de cada loja.</p><p>Preços e estoques podem mudar a qualquer momento. Confira o valor final na loja antes de comprar.</p></div>
+    <div><h4>Navegação</h4><a href="https://achadoecia.com.br">Início</a><a href="#ofertas">Todas as ofertas</a><a class="js-grupo" href="#" target="_blank" rel="noopener">Grupo no WhatsApp</a></div>
+    <div><h4>Transparência</h4><p>Podemos receber comissão por compras feitas pelos links, sem custo extra para você.</p><p>Como um Associado Amazon, ganho com compras qualificadas.</p></div>
+  </div>
+  <div class="copy">© <span id="ano">2026</span> Achados e Cia</div>
 </footer>
-<div class="vip" id="vip">
-  <button class="x" id="vip-x" aria-label="Fechar">×</button>
-  <div class="av"><img src="logo.webp" alt=""></div>
-  <div><small>GRUPO VIP</small><b>Achados e Cia</b><span>Ofertas exclusivas todos os dias!</span></div>
-  <a class="js-grupo" href="#" target="_blank" rel="noopener">Entrar agora ›</a>
-</div>
 
 <script>
 {
   // ====== CONFIGURE AQUI ======
   const LINK_DO_GRUPO = 'https://chat.whatsapp.com/GkpJU9Tw2XYIWHw5INRuA4'
   // ============================
-  const LOJAS = { mercadolivre: { nome: 'Mercado Livre', cor: '#FFE600' }, shopee: { nome: 'Shopee', cor: '#EE4D2D' }, amazon: { nome: 'Amazon', cor: '#FF9900' } }
-  const CATS = [['Casa', '🛋️'], ['Cozinha', '🍳'], ['Eletrônicos', '🎧'], ['Beleza', '💄'], ['Limpeza', '🧽'], ['Moda', '👕'], ['Infantil', '🧸'], ['Outros', '🛍️']]
+  const LOJAS = { mercadolivre: { nome: 'Mercado Livre', cor: '#F5C400' }, shopee: { nome: 'Shopee', cor: '#EE4D2D' }, amazon: { nome: 'Amazon', cor: '#FF9900' } }
+  const CATS = ['Casa', 'Cozinha', 'Eletrônicos', 'Beleza', 'Limpeza', 'Moda', 'Infantil', 'Outros']
+  const FAIXAS = [[0, 'Qualquer desconto'], [20, '20% ou mais'], [40, '40% ou mais'], [60, '60% ou mais']]
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
   const brl = n => n == null ? '' : n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-  const precoGrande = n => { const [r, c] = n.toFixed(2).split('.'); return `<small>R$</small>${Number(r).toLocaleString('pt-BR')}<sup>${c}</sup>` }
   const seguro = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.href : '' } catch { return '' } }
   const $ = id => document.getElementById(id)
+  const PH = '<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>'
 
   document.querySelectorAll('.js-grupo').forEach(a => a.href = LINK_DO_GRUPO)
   $('ano').textContent = new Date().getFullYear()
 
-  let ofertas = [], loja = '', cat = '', q = '', ordem = 'desconto'
-  try { ({ loja = '', cat = '' } = JSON.parse(localStorage.getItem('vitrine-filtros') || '{}')) } catch {}
-  const salva = () => { try { localStorage.setItem('vitrine-filtros', JSON.stringify({ loja, cat })) } catch {} }
-
+  let ofertas = [], lojas = new Set(), cat = '', min = 0, q = '', ordem = 'desconto'
+  try { const f = JSON.parse(localStorage.getItem('vitrine-f2') || '{}'); lojas = new Set(f.lojas || []); cat = f.cat || ''; min = f.min || 0 } catch {}
+  const salva = () => { try { localStorage.setItem('vitrine-f2', JSON.stringify({ lojas: [...lojas], cat, min })) } catch {} }
   const quando = t => { const m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'agora'; if (m < 60) return `há ${m} min`; const h = Math.round(m / 60); return h < 24 ? `há ${h} h` : `há ${Math.round(h / 24)} d` }
 
-  function filtros() {
-    const n = f => ofertas.filter(f).length
-    $('lojas').innerHTML = [['', 'Todas as lojas', null, ofertas.length], ...Object.entries(LOJAS).map(([k, v]) => [k, v.nome, v.cor, n(o => o.loja === k)])]
-      .map(([k, nome, cor, c]) => `<li><button data-loja="${k}" aria-pressed="${loja === k}">${cor ? `<span class="ponto" style="background:${cor}"></span>` : '<span class="ic">🏷️</span>'}${nome}<span class="n">${c}</span></button></li>`).join('')
-    $('cats').innerHTML = [['', 'Todas', '✨'], ...CATS.map(([k, ic]) => [k, k, ic])].map(([k, nome, ic]) => {
-      const c = k ? n(o => o.categoria === k) : ofertas.length
-      return k && !c ? '' : `<li><button data-cat="${esc(k)}" aria-pressed="${cat === k}"><span class="ic">${ic}</span>${esc(nome || k)}<span class="n">${c}</span></button></li>`
-    }).join('')
+  function menus() {
+    const usadas = CATS.filter(c => ofertas.some(o => o.categoria === c))
+    $('cats').innerHTML = [['', 'Todas'], ...usadas.map(c => [c, c])].map(([k, n]) => `<button data-cat="${esc(k)}" aria-pressed="${cat === k}">${esc(n)}</button>`).join('')
+    $('f-lojas').innerHTML = Object.entries(LOJAS).map(([k, v]) => `<label class="opc"><input type="checkbox" value="${k}"${lojas.has(k) ? ' checked' : ''}><span style="width:8px;height:8px;border-radius:50%;background:${v.cor}"></span>${v.nome}<span class="n">${ofertas.filter(o => o.loja === k).length}</span></label>`).join('')
+    $('f-desc').innerHTML = FAIXAS.map(([v, n]) => `<label class="opc"><input type="radio" name="desc" value="${v}"${min === v ? ' checked' : ''}>${n}</label>`).join('')
   }
 
   function cartao(o) {
-    const L = LOJAS[o.loja] || { nome: o.loja }, link = seguro(o.link), img = seguro(o.imagem)
+    const L = LOJAS[o.loja] || { nome: o.loja, cor: '#94A3B8' }, link = seguro(o.link), img = seguro(o.imagem)
     const eco = o.preco != null && o.precoAntes > o.preco ? o.precoAntes - o.preco : null
     return `<article class="card">
-      <a class="foto" href="${link}" target="_blank" rel="noopener sponsored">${img ? `<img src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="sem">🛍️</span>'}${o.desconto ? `<span class="pct">-${o.desconto}%</span>` : ''}${Date.now() - o.data < 3600000 ? '<span class="novo">NOVA</span>' : ''}</a>
+      <a class="foto" href="${link}" target="_blank" rel="noopener sponsored">${img ? `<img src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer">` : PH}${o.desconto ? `<span class="pct">-${o.desconto}%</span>` : ''}${Date.now() - o.data < 3600000 ? '<span class="novo">Novo</span>' : ''}</a>
       <div class="info">
-        <span class="loja ${esc(o.loja)}">${esc(L.nome)}</span>
+        <span class="loja"><i style="background:${L.cor}"></i>${esc(L.nome)}</span>
         <h3>${esc(o.titulo)}</h3>
-        ${o.preco != null ? `<span class="preco">${precoGrande(o.preco)}</span>` : ''}
-        ${o.precoAntes ? `<span class="antes">Antes<s>${brl(o.precoAntes)}</s></span>` : ''}
-        ${eco ? `<span class="economia">Economize ${brl(eco)}</span>` : ''}
+        ${o.precoAntes ? `<span class="antes">${brl(o.precoAntes)}</span>` : ''}
+        ${o.preco != null ? `<span class="preco">${brl(o.preco)}</span>` : ''}
+        ${eco ? `<span class="eco">Economia de ${brl(eco)}</span>` : ''}
         <span class="quando">${quando(o.data)}</span>
         <a class="ver" href="${link}" target="_blank" rel="noopener sponsored">Ver oferta</a>
       </div></article>`
   }
 
-  function desenha() {
-    const termo = q.trim().toLowerCase()
-    const lista = ofertas.filter(o => (!loja || o.loja === loja) && (!cat || o.categoria === cat) && (!termo || (o.titulo || '').toLowerCase().includes(termo)))
-    if (ordem === 'desconto') lista.sort((a, b) => (b.desconto || 0) - (a.desconto || 0) || b.data - a.data)
-    else if (ordem === 'menor') lista.sort((a, b) => (a.preco ?? 1e9) - (b.preco ?? 1e9))
-    else lista.sort((a, b) => b.data - a.data)
-    $('contagem').textContent = `· ${lista.length} oferta${lista.length === 1 ? '' : 's'}`
-    $('grade').innerHTML = lista.length ? lista.map(cartao).join('') : '<p class="vazio">Nenhuma oferta por aqui agora. Tente outra busca ou entre no Grupo VIP para receber as próximas.</p>'
+  function destaque() {
+    const comDesc = [...ofertas].filter(o => o.desconto).sort((a, b) => b.desconto - a.desconto)
+    const top = comDesc.find(o => o.imagem) || comDesc[0]
+    $('n-ofertas').textContent = ofertas.length
+    $('n-maior').textContent = comDesc[0] ? `${comDesc[0].desconto}%` : '–'
+    const el = $('destaque')
+    if (!top) { el.className = 'destaque vazio-d'; el.textContent = 'As ofertas aparecem aqui assim que forem publicadas no grupo.'; return }
+    const L = LOJAS[top.loja] || { nome: top.loja }, link = seguro(top.link)
+    el.className = 'destaque'
+    el.innerHTML = `<a class="ft" href="${link}" target="_blank" rel="noopener sponsored">${seguro(top.imagem) ? `<img src="${seguro(top.imagem)}" alt="" referrerpolicy="no-referrer">` : PH}<span class="pct">-${top.desconto}%</span></a>
+      <div class="tx"><span class="rot">Maior desconto agora · ${esc(L.nome)}</span><h2>${esc(top.titulo)}</h2>
+      ${top.precoAntes ? `<span class="an">De <s>${brl(top.precoAntes)}</s> por</span>` : ''}<span class="pr">${brl(top.preco)}</span>
+      <a class="btn" href="${link}" target="_blank" rel="noopener sponsored">Ver oferta na loja</a></div>`
   }
 
-  $('lojas').addEventListener('click', e => { const b = e.target.closest('[data-loja]'); if (!b) return; loja = b.dataset.loja; salva(); filtros(); desenha() })
-  $('cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; salva(); filtros(); desenha() })
-  $('q').addEventListener('input', e => { q = e.target.value; desenha() })
+  function desenha() {
+    const termo = q.trim().toLowerCase()
+    const lista = ofertas.filter(o => (!lojas.size || lojas.has(o.loja)) && (!cat || o.categoria === cat) && (o.desconto || 0) >= min && (!termo || (o.titulo || '').toLowerCase().includes(termo) || (LOJAS[o.loja]?.nome || '').toLowerCase().includes(termo)))
+    const por = { desconto: (a, b) => (b.desconto || 0) - (a.desconto || 0) || b.data - a.data, novas: (a, b) => b.data - a.data, menor: (a, b) => (a.preco ?? 1e9) - (b.preco ?? 1e9), maior: (a, b) => (b.preco ?? 0) - (a.preco ?? 0) }
+    lista.sort(por[ordem])
+    $('contagem').textContent = `${lista.length} resultado${lista.length === 1 ? '' : 's'}`
+    $('grade').innerHTML = lista.length ? lista.map(cartao).join('') : '<p class="vazio">Nenhuma oferta encontrada com esses filtros.</p>'
+  }
+
+  $('cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; salva(); menus(); desenha() })
+  $('f-lojas').addEventListener('change', e => { e.target.checked ? lojas.add(e.target.value) : lojas.delete(e.target.value); salva(); desenha() })
+  $('f-desc').addEventListener('change', e => { min = Number(e.target.value); salva(); desenha() })
   $('ordem').addEventListener('change', e => { ordem = e.target.value; desenha() })
-  document.querySelectorAll('[data-ir-cat]').forEach(a => a.addEventListener('click', () => { cat = a.dataset.irCat; salva(); filtros(); desenha() }))
+  $('q').addEventListener('input', e => { q = e.target.value; desenha() })
+  $('form-busca').addEventListener('submit', e => { e.preventDefault(); $('ofertas').scrollIntoView({ behavior: 'smooth' }) })
+  $('limpar').addEventListener('click', () => { lojas.clear(); cat = ''; min = 0; q = ''; $('q').value = ''; salva(); menus(); desenha() })
   addEventListener('claude:export', e => e.detail.setRows('#grade', ofertas.map(o => ({ Oferta: o.titulo, Loja: (LOJAS[o.loja] || {}).nome, Preço: brl(o.preco), Antes: brl(o.precoAntes), Desconto: o.desconto ? o.desconto + '%' : '', Link: o.link }))))
-
-  // carrossel do topo
-  const slides = $('slides'), n = slides.children.length, bol = $('bolinhas')
-  bol.innerHTML = [...Array(n)].map((_, i) => `<button aria-label="Destaque ${i + 1}"${i ? '' : ' class="on"'}></button>`).join('')
-  const ir = i => slides.scrollTo({ left: ((i + n) % n) * slides.clientWidth, behavior: 'smooth' })
-  const atual = () => Math.round(slides.scrollLeft / slides.clientWidth)
-  $('ant').addEventListener('click', () => ir(atual() - 1)); $('prox').addEventListener('click', () => ir(atual() + 1))
-  ;[...bol.children].forEach((b, i) => b.addEventListener('click', () => ir(i)))
-  slides.addEventListener('scroll', () => [...bol.children].forEach((b, i) => b.classList.toggle('on', i === atual())), { passive: true })
-  slides.addEventListener('keydown', e => { if (e.key === 'ArrowRight') ir(atual() + 1); if (e.key === 'ArrowLeft') ir(atual() - 1) })
-  setInterval(() => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !slides.matches(':hover')) ir(atual() + 1) }, 6000)
-
-  // cartão Grupo VIP flutuante
-  try { if (sessionStorage.getItem('vip-fechado')) $('vip').remove() } catch {}
-  $('vip-x')?.addEventListener('click', () => { $('vip').remove(); try { sessionStorage.setItem('vip-fechado', '1') } catch {} })
 
   async function carregaAmz() {
     try {
@@ -297,10 +275,7 @@
       if (!r.ok) return
       const lista = ((await r.json()).destaques || []).filter(d => d && d.link && Date.now() - d.data < 86400000)
       $('amz').hidden = !lista.length
-      $('amz-trilho').innerHTML = lista.map(d => {
-        const link = seguro(d.link), img = seguro(d.imagem)
-        return `<article class="card"><a class="foto" href="${link}" target="_blank" rel="noopener sponsored">${img ? `<img src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="sem">📦</span>'}</a><div class="info"><span class="loja amazon">Amazon</span><h3>${esc(d.titulo)}</h3><a class="ver amz-b" href="${link}" target="_blank" rel="noopener sponsored">Ver preço na Amazon</a></div></article>`
-      }).join('')
+      $('amz-trilho').innerHTML = lista.map(d => { const link = seguro(d.link), img = seguro(d.imagem); return `<article class="card"><a class="foto" href="${link}" target="_blank" rel="noopener sponsored">${img ? `<img src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer">` : PH}</a><div class="info"><span class="loja"><i style="background:#FF9900"></i>Amazon</span><h3>${esc(d.titulo)}</h3><a class="ver" href="${link}" target="_blank" rel="noopener sponsored">Ver preço na Amazon</a></div></article>` }).join('')
     } catch {}
   }
   async function carrega() {
@@ -309,7 +284,7 @@
       const r = await fetch('ofertas.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
       if (r.ok) { const j = await r.json(); ofertas = (j.ofertas || []).filter(o => o && o.titulo && o.link); $('aviso-ex').hidden = !j.exemplo }
     } catch {}
-    filtros(); desenha()
+    menus(); destaque(); desenha()
   }
   carrega()
   setInterval(carrega, 5 * 60000)
