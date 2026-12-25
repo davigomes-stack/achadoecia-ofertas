@@ -80,6 +80,11 @@
   .img img{width:86%;height:86%;object-fit:contain}
   .img .sem{font-size:3rem}
   .off{position:absolute;top:10px;left:10px;background:var(--amarelo);color:var(--ink);font-family:Fredoka;font-weight:700;padding:2px 9px;border-radius:9px;font-size:.95rem}
+  .selos{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .economia{background:#CC0C39;color:#fff;font-weight:800;font-size:.8rem;padding:3px 8px;border-radius:6px}
+  .pct{color:#CC0C39;font-weight:800;font-size:.8rem}
+  .preco sup{font-size:.55em;vertical-align:top;position:relative;top:.25em;margin-left:1px}
+  .preco small{font-size:.6em;margin-right:2px}
   .novo{position:absolute;top:10px;right:10px;background:var(--roxo);color:#fff;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px}
   .info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
   .loja{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:800;color:var(--muted)}
@@ -153,6 +158,9 @@
   const CATS = ['Casa', 'Cozinha', 'Eletrônicos', 'Beleza', 'Limpeza', 'Moda', 'Infantil', 'Outros']
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
   const brl = n => n == null ? '' : n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+  const precoGrande = n => { const [r, c] = n.toFixed(2).split('.'); return `<small>R$</small>${Number(r).toLocaleString('pt-BR')}<sup>${c}</sup>` }
+  const economia = o => o.preco != null && o.precoAntes > o.preco ? o.precoAntes - o.preco : null
+  const curto = n => { n = Math.round(n * 100) / 100; return n >= 100 || Number.isInteger(n) ? Math.round(n).toLocaleString('pt-BR') : n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }
   const seguro = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.href : '' } catch { return '' } }
 
   document.querySelectorAll('.js-grupo').forEach(a => a.href = LINK_DO_GRUPO)
@@ -185,12 +193,13 @@
     document.getElementById('grade').innerHTML = lista.length ? lista.map(o => {
       const L = LOJAS[o.loja] || { nome: o.loja, cor: '#999' }, link = seguro(o.link), img = seguro(o.imagem)
       return `<article class="card">
-        <a class="img" href="${link}" target="_blank" rel="noopener sponsored">${img ? `<img src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="sem">🛍️</span>'}${o.desconto ? `<span class="off">-${o.desconto}%</span>` : ''}${Date.now() - o.data < 3600000 ? '<span class="novo">NOVA</span>' : ''}</a>
+        <a class="img" href="${link}" target="_blank" rel="noopener sponsored">${img ? `<img src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="sem">🛍️</span>'}${Date.now() - o.data < 3600000 ? '<span class="novo">NOVA</span>' : ''}</a>
         <div class="info">
-          <span class="loja"><i style="background:${L.cor}"></i>${esc(L.nome)}</span>
+          ${economia(o) ? `<span class="selos"><span class="economia">R$ ${curto(economia(o))} off</span>${o.desconto ? `<span class="pct">-${o.desconto}%</span>` : ''}</span>` : o.desconto ? `<span class="selos"><span class="economia">-${o.desconto}%</span></span>` : ''}
+          ${o.preco != null ? `<span class="preco">${precoGrande(o.preco)}</span>` : ''}
+          ${o.precoAntes ? `<span class="antes">De:<s>${brl(o.precoAntes)}</s></span>` : ''}
           <h3>${esc(o.titulo)}</h3>
-          ${o.precoAntes ? `<span class="antes">Antes<s>${brl(o.precoAntes)}</s></span>` : ''}
-          ${o.preco != null ? `<span class="preco">${brl(o.preco)}</span>` : ''}
+          <span class="loja"><i style="background:${L.cor}"></i>${esc(L.nome)}</span>
           <span class="quando">${quando(o.data)}</span>
           <a class="ver" href="${link}" target="_blank" rel="noopener sponsored">Ver oferta</a>
         </div></article>`
