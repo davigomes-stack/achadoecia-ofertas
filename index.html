@@ -79,13 +79,16 @@
   .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:stretch;padding-block:28px 8px}
   .hero-txt{background:var(--roxo-g);border:0;color:#E9E5FF;border-radius:28px;padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;box-shadow:0 20px 40px -20px rgba(70,48,184,.55)}
   .hero-txt::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent);pointer-events:none}
-  .hero-txt small{align-self:flex-start;font-size:.74rem;font-weight:700;color:#fff;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:999px}
+  .hero-txt small{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:800;color:var(--azul2);background:#fff;padding:6px 13px 6px 11px;border-radius:999px;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+  .hero-txt small::before{content:"";width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.22)}
   .hero-txt h1,.hero-txt .nums b{color:#fff}
   .hero-txt h1{font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.08;margin:8px 0 10px;font-weight:800}
-  .hero-txt p{margin:0 0 20px;color:#DDD7FF;max-width:34em}
-  .nums{display:flex;gap:clamp(16px,4vw,28px);flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.22);padding-top:16px}
-  .nums b{display:block;font-size:1.5rem;color:var(--ink);font-weight:800;line-height:1.1}
-  .nums span{font-size:.8rem;color:#CFC6FF}
+  .hero-txt p{margin:0 0 22px;color:#F1EEFF;max-width:34em;font-size:1rem}
+  .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:460px}
+  .nums>div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:12px 14px}
+  .nums b{display:block;font-size:1.6rem;color:#fff;font-weight:800;line-height:1.1}
+  .nums #n-maior{color:#FDE047}
+  .nums span{display:block;margin-top:3px;font-size:.76rem;font-weight:600;color:#EDE9FF}
   .destaque{background:var(--branco);border:0;border-radius:28px;box-shadow:var(--sombra);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);overflow:hidden;padding:12px}
   .destaque .ft{display:grid;place-items:center;background:var(--suave);border-radius:20px;padding:18px;position:relative}
   .destaque .ft img{width:100%;max-height:250px;object-fit:contain;mix-blend-mode:multiply}
@@ -105,8 +108,8 @@
     .hero-txt{padding:20px;border-radius:22px}
     .hero-txt h1{font-size:1.45rem;margin:4px 0 12px}
     .hero-txt p{display:none}
-    .nums{gap:0;justify-content:space-between;padding-top:12px}
-    .nums b{font-size:1.25rem}.nums span{font-size:.72rem}
+    .nums{gap:8px}.nums>div{padding:10px;border-radius:14px}
+    .nums b{font-size:1.25rem}.nums span{font-size:.7rem}
     .destaque{grid-template-columns:118px minmax(0,1fr);border-radius:22px;padding:8px}
     .destaque .ft{padding:10px;border-radius:16px}.destaque .ft img{max-height:120px}.destaque .ft .ph{width:40px;height:40px}
     .destaque .ft .pct{top:6px;left:6px}
