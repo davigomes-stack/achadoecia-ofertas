@@ -367,7 +367,8 @@
     carregaAmz()
     try {
       const r = await fetch('ofertas.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' })
-      if (r.ok) { const txt = await r.text(); if (txt === ultimo) return; ultimo = txt; const j = JSON.parse(txt); ofertas = (j.ofertas || []).filter(o => o && o.titulo && o.link); $('aviso-ex').hidden = !j.exemplo }
+      // só ofertas das últimas 24 horas; redesenha a cada 10 min mesmo sem novidade, para as velhas saírem
+      if (r.ok) { const txt = await r.text(), marca = txt + Math.floor(Date.now() / 600000); if (marca === ultimo) return; ultimo = marca; const j = JSON.parse(txt); ofertas = (j.ofertas || []).filter(o => o && o.titulo && o.link && (j.exemplo || !o.data || Date.now() - o.data < 86400000)); $('aviso-ex').hidden = !j.exemplo }
     } catch {}
     menus(); letreiro(); destaque(); desenha()
   }
