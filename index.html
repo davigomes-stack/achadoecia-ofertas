@@ -168,6 +168,24 @@
       .sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
       .sec-t h2{font-size:1.3rem;font-weight:800}
       .sec-t span{font-size:.85rem;color:var(--muted)}
+      .chips-lojas{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 14px;margin:-2px -2px 4px}
+      .chips-lojas::-webkit-scrollbar{display:none}
+      .chip{flex:none;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 16px 0 7px;border:0;border-radius:999px;background:#fff;box-shadow:var(--sombra);font:inherit;font-weight:700;font-size:.92rem;color:var(--ink);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+      .chip:hover{box-shadow:var(--sombra2)}
+      .chip .sb{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.95rem;flex:none}
+      .chip .sb svg{width:17px;height:17px}
+      .chip .q{font-weight:700;font-size:.78rem;color:var(--muted);background:var(--suave);border-radius:999px;padding:2px 8px}
+      .chip[aria-pressed="true"]{background:var(--azul);color:#fff}
+      .chip[aria-pressed="true"] .q{background:rgba(255,255,255,.2);color:#fff}
+      .chip:disabled{opacity:.5;cursor:default;box-shadow:none}
+      @media(max-width:560px){
+        .chips-lojas{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;padding:2px 0 12px;margin:0 0 2px}
+        .chip{height:44px;font-size:.82rem;padding:0 7px 0 7px;gap:6px;min-width:0}
+        .chip .sb{width:26px;height:26px;font-size:.8rem}
+        .chip .q{padding:2px 6px;font-size:.72rem}
+        .chip .q{margin-left:auto}
+        .chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+      }
       .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:18px}
       .trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:-4px -4px 0;scrollbar-width:none}
       .trilho .card{flex:0 0 min(64%,205px);scroll-snap-align:start}
@@ -218,6 +236,7 @@
 
     <section class="sec" id="ofertas" aria-label="Todas as ofertas">
       <div class="sec-t"><h2>Todas as ofertas</h2><span id="contagem"></span><button class="bt-filtros" id="bt-filtros" aria-expanded="false" aria-controls="filtros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros<b id="n-filtros"></b></button></div>
+      <div class="chips-lojas" id="chips-lojas" role="group" aria-label="Escolha a loja"></div>
       <div class="grade" id="grade" aria-live="polite"></div>
       <button class="mais" id="mais" hidden>Ver mais ofertas</button>
     </section>
@@ -276,6 +295,11 @@
     const usadas = CATS.filter(c => ofertas.some(o => o.categoria === c))
     $('cats').innerHTML = [['', 'Todas'], ...usadas.map(c => [c, c])].map(([k, n]) => `<button data-cat="${esc(k)}" aria-pressed="${cat === k}">${esc(n)}</button>`).join('')
     $('f-lojas').innerHTML = Object.entries(LOJAS).map(([k, v]) => `<label class="opc"><input type="checkbox" value="${k}"${lojas.has(k) ? ' checked' : ''}><span style="width:8px;height:8px;border-radius:50%;background:${v.cor}"></span>${v.nome}<span class="n">${ofertas.filter(o => o.loja === k).length}</span></label>`).join('')
+    // botões de loja sempre à mostra: Todas · Mercado Livre · Amazon · Shopee (com a quantidade)
+    const qtd = k => ofertas.filter(o => o.loja === k).length, so = lojas.size === 1 ? [...lojas][0] : ''
+    const sb = (k, v) => `<span class="sb" style="background:${v.cor}">${v.nome[0]}</span>`
+    $('chips-lojas').innerHTML = `<button class="chip" data-loja="" aria-pressed="${!lojas.size}"><span class="sb" style="background:var(--azul)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span class="nm">Todas</span><span class="q">${ofertas.length}</span></button>`
+      + ['mercadolivre', 'amazon', 'shopee'].map(k => [k, LOJAS[k]]).map(([k, v]) => `<button class="chip" data-loja="${k}" aria-pressed="${so === k}"${qtd(k) ? '' : ' disabled title="Em breve"'}>${sb(k, v)}<span class="nm">${v.nome}</span><span class="q">${qtd(k)}</span></button>`).join('')
     $('f-desc').innerHTML = FAIXAS.map(([v, n]) => `<label class="opc"><input type="radio" name="desc" value="${v}"${min === v ? ' checked' : ''}>${n}</label>`).join('')
   }
 
@@ -339,7 +363,13 @@
   const filtrou = () => { mostrar = PAGINA; salva(); desenha() }
 
   $('cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; menus(); filtrou() })
-  $('f-lojas').addEventListener('change', e => { e.target.checked ? lojas.add(e.target.value) : lojas.delete(e.target.value); filtrou() })
+  $('f-lojas').addEventListener('change', e => { e.target.checked ? lojas.add(e.target.value) : lojas.delete(e.target.value); menus(); filtrou() })
+  $('chips-lojas').addEventListener('click', e => {
+    const b = e.target.closest('[data-loja]'); if (!b || b.disabled) return
+    const k = b.dataset.loja
+    lojas.clear(); if (k && b.getAttribute('aria-pressed') !== 'true') lojas.add(k)
+    menus(); filtrou()
+  })
   $('f-desc').addEventListener('change', e => { min = Number(e.target.value); filtrou() })
   $('ordem').addEventListener('change', e => { ordem = e.target.value; filtrou() })
   let tq; $('q').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { q = e.target.value; filtrou() }, 150) })
