@@ -63,7 +63,20 @@
   .cats button{flex:none;height:34px;padding:0 16px;border:0;border-radius:999px;background:var(--suave);font-size:.88rem;font-weight:600;color:var(--txt);cursor:pointer;white-space:nowrap}
   .cats button:hover{background:#ECEDF3;color:var(--ink)}
   .cats button[aria-pressed=true]{background:var(--azul);color:#fff}
-  @media(max-width:760px){.cab .linha1{gap:10px;height:64px}.marca b{display:none}.vip .tx{display:none}.vip{padding:0;width:48px;justify-content:center}.vip .ic{background:none}}
+  @media(max-width:760px){.cab .linha1{gap:10px;height:64px}.marca b{display:none}.cab .vip{display:none}}
+  /* celular: botão do Grupo VIP fixo no rodapé da tela, sempre à vista */
+  .vip-barra{display:none}
+  @media(max-width:760px){
+    body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+    .vip-barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:12px;height:60px;padding:0 8px 0 8px;border-radius:999px;background:linear-gradient(135deg,#22C55E,#15803D);color:#fff;box-shadow:0 14px 30px -10px rgba(22,163,74,.9),inset 0 1px 0 rgba(255,255,255,.25)}
+    .vip-barra::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:pulsa 2.6s ease-out infinite;pointer-events:none}
+    .vip-barra .ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+    .vip-barra svg{width:22px;height:22px}
+    .vip-barra .tx{flex:1;display:flex;flex-direction:column;line-height:1.15;font-weight:800;font-size:1rem;min-width:0}
+    .vip-barra small{font-size:.74rem;font-weight:600;color:#DCFCE7}
+    .vip-barra .bt{flex:none;height:44px;padding:0 18px;border-radius:999px;background:#fff;color:#15803D;font-weight:800;font-size:.92rem;display:grid;place-items:center}
+  }
+  @media(max-width:760px) and (prefers-reduced-motion:reduce){.vip-barra::after{animation:none}}
 </style>
 <div class="util"><div class="wrap"><div class="letreiro" aria-label="Avisos"><div class="trilha" id="trilha"><span>🛒 <b>Amazon, Shopee e Mercado Livre</b> em um só lugar</span><span>🔥 Ofertas novas ao longo do dia</span><span>🔒 Você compra direto no site oficial da loja</span></div></div></div></div>
 <header class="cab">
@@ -74,6 +87,7 @@
   </div>
   <nav class="wrap cats" id="cats" aria-label="Categorias"></nav>
 </header>
+<a class="vip-barra js-grupo" href="#" target="_blank" rel="noopener" aria-label="Entrar no Grupo VIP do WhatsApp"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg></span><span class="tx">Grupo VIP<small>Grátis no WhatsApp</small></span><span class="bt">Entrar</span></a>
 
 <style>
   .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:stretch;padding-block:28px 8px}
